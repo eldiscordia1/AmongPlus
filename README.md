@@ -1,5 +1,9 @@
 # AmongPlus
 
+[![Version](https://img.shields.io/github/v/release/eldiscordia1/AmongPlus?include_prereleases&style=flat-square&label=Version&color=44cc11)](https://github.com/eldiscordia1/AmongPlus/releases)
+[![Downloads](https://img.shields.io/github/downloads/eldiscordia1/AmongPlus/total?style=flat-square&label=Downloads&color=ff1493)](https://github.com/eldiscordia1/AmongPlus/releases)
+![Discord](https://img.shields.io/badge/Discord-Soon-7b68ee?style=flat-square)
+
 A client-side quality-of-life mod for Among Us, with an experimental match recorder. It is made to give no gameplay advantage.
 
 ## Features
@@ -54,6 +58,10 @@ dotnet build -c Release -p:GameDir="C:\XboxGames\Among Us\Content"
 ```
 
 Add `-p:Install=true` to copy the DLL into `BepInEx/plugins`.
+
+## License
+
+The mod's own code is under the [MIT License](LICENSE). Among Us and its assets belong to Innersloth LLC.
 
 ## Disclaimer
 
