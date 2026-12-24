@@ -23,7 +23,11 @@ A client-side quality-of-life mod for Among Us, with an experimental match recor
 - Meetings with chat and votes, dead bodies, and kill and sabotage alerts
 - Click a red kill mark to jump to that kill
 
+<img src="docs/playback.png" alt="A recorded match playing back on The Skeld, with the timeline and controls" width="700">
+
 Every feature can be turned on or off from the AMONG PLUS button in the main menu.
+
+<img src="docs/settings.png" alt="The AmongPlus settings panel" width="700">
 
 ## Install
 
@@ -41,6 +45,8 @@ Only the Xbox / Microsoft Store version (2026.12.12) has been tested.
 | Left / Right | Switch player |
 | WASD | Move the free camera |
 | Mouse wheel | Scroll meeting chat |
+
+<img src="docs/meeting.png" alt="A meeting during playback, showing every player" width="700">
 
 ## Demos and privacy
 
