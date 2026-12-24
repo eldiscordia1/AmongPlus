@@ -48,6 +48,11 @@ internal static class HtmlMenu
 </html>
 """;
 
+    internal static void Show(bool on)
+    {
+        if (rt && rt.activeSelf != on) rt.SetActive(on);
+    }
+
     internal static void Refresh(MainMenuManager mm)
     {
         if (rt) Object.Destroy(rt);

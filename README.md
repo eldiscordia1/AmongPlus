@@ -17,6 +17,10 @@ A client-side quality-of-life mod for Among Us, with an experimental match recor
 - F6 copies the lobby code
 - Rejoin your last lobby from the Matches panel
 
+**Cosmicubes**
+- Buy All button: unlocks everything you can afford in a Cosmicube you own, cheapest first
+- Always asks first, and only uses that cube's pods
+
 **Look**
 - Themes: Default, Dark, Midnight and OLED
 - Accent colors: nine presets, or any hex color in the settings file

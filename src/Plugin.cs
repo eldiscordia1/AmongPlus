@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace AmongPlus;
 
-[BepInPlugin("amongplus.mod", "AmongPlus", "1.0.0")]
+[BepInPlugin("amongplus.mod", "AmongPlus", "1.1.1")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource lg;
@@ -55,6 +55,10 @@ public class Ticker : MonoBehaviour
         catch (Exception ex) { Plugin.lg.LogError(ex); Recorder.Abort(); }
         try { Playback.Tick(); }
         catch (Exception ex) { Plugin.lg.LogError(ex); Playback.Stop(); }
+        try { Menu.Tick(); }
+        catch (Exception ex) { Plugin.lg.LogError(ex); }
+        try { BuyAll.Tick(); }
+        catch (Exception ex) { Plugin.lg.LogError(ex); BuyAll.Fail(); }
     }
 
     private void OnApplicationQuit() => Recorder.Finish();

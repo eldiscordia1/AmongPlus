@@ -63,6 +63,15 @@ internal static class Menu
         HtmlMenu.Refresh(mm);
     }
 
+    // The icon and HTML page aren't part of the game's menu object, so they have to be hidden along with it.
+    internal static void Tick()
+    {
+        if (!mm || !mm.mainMenuUI) return;
+        var on = mm.mainMenuUI.activeInHierarchy;
+        if (ico && ico.activeSelf != on) ico.SetActive(on);
+        HtmlMenu.Show(on);
+    }
+
     private static void Retheme()
     {
         Theme.Load();
