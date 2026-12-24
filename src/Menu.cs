@@ -14,12 +14,10 @@ namespace AmongPlus;
 [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Start))]
 internal static class Menu
 {
-    internal static readonly Color drk = new(0.13f, 0.14f, 0.15f), gry = new(0.50f, 0.52f, 0.55f);
-    internal static readonly Color tl = new(0.29f, 0.50f, 0.48f), hv = new(0.49f, 0.80f, 0.76f);
-    internal static readonly Color mnt = new(0.67f, 0.89f, 0.84f);
+    internal static Color drk, gry, tl, hv, mnt;
 
     private static MainMenuManager mm;
-    private static GameObject pnl, rws;
+    private static GameObject pnl, rws, ico;
     private static string err;
     private static PassiveButton tpl;
     private static Vector3 tsc;
@@ -28,10 +26,13 @@ internal static class Menu
     {
         mm = __instance;
         if (!tpl) Keep();
+        Theme.Forget();
+        Theme.Load();
         try { BuildIcon(); }
         catch (Exception ex) { Plugin.lg.LogError(ex); }
         try { BuildMain(); }
         catch (Exception ex) { Plugin.lg.LogError(ex); }
+        Dress();
     }
 
     // A hidden copy of the real button, because playback runs after the main menu is unloaded.
@@ -55,10 +56,27 @@ internal static class Menu
         return cam.ViewportToWorldPoint(new Vector3(x, y, cam.nearClipPlane + dp));
     }
 
+    private static void Dress()
+    {
+        try { Theme.Paint(); }
+        catch (Exception ex) { Plugin.lg.LogError(ex); }
+        HtmlMenu.Refresh(mm);
+    }
+
+    private static void Retheme()
+    {
+        Theme.Load();
+        if (ico) Object.Destroy(ico);
+        BuildIcon();
+        Dress();
+        Open(true);
+    }
+
     private static void BuildIcon()
     {
         var sz = new Vector2(0.58f, 0.44f);
         var go = Box("AmongPlus_Matches", At(0.3f, 0.942f, 3f), sz, Color.white, Color.white, 200f);
+        ico = go;
         var bg = go.GetComponent<SpriteRenderer>();
         bg.color = tl;
         var gl = new GameObject("Glyph") { layer = go.layer };
@@ -126,8 +144,9 @@ internal static class Menu
         }
     }
 
-    private static void Open(bool cfg)
+    internal static void Open(bool cfg)
     {
+        Close();
         var sz = new Vector2(7.2f, 4.6f);
         pnl = Box("AmongPlus_Panel", At(0.5f, 0.5f, 2f), sz, drk, gry, 100f);
         // An empty click handler stops clicks from reaching the menu behind the panel.
@@ -167,6 +186,9 @@ internal static class Menu
             Toggle("RECORD ONLINE", Settings.off);
             Toggle("CHAT IN DEMOS", Settings.rch);
             Toggle("NAMES IN DEMOS", Settings.rnm);
+            Row($"THEME: {Theme.tnm}", () => { Theme.NextTheme(); Retheme(); });
+            Row($"ACCENT: {Theme.anm}", () => { Theme.NextAccent(); Retheme(); });
+            Row($"HTML MENU: {(Settings.htm.Value ? "ON" : "OFF")}", () => { Settings.htm.Value = !Settings.htm.Value; HtmlMenu.Refresh(mm); Fill(true); });
             return;
         }
 
@@ -209,6 +231,7 @@ internal static class Menu
         pb.OnClick = new ClickEvent();
         pb.OnClick.AddListener(clk);
         pb.gameObject.SetActive(true);
+        Theme.Paint(pb);
 
         var tb = pb.buttonText;
         if (!tb) { Plugin.lg.LogWarning($"No label on {txt}"); return; }

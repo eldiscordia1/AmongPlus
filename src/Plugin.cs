@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace AmongPlus;
 
-[BepInPlugin("amongplus.mod", "AmongPlus", "0.1.6")]
+[BepInPlugin("amongplus.mod", "AmongPlus", "1.0.0")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource lg;
@@ -25,6 +25,8 @@ public class Plugin : BasePlugin
 internal static class Settings
 {
     internal static ConfigEntry<bool> dc, ts, hs, rec, off, rch, rnm;
+    internal static ConfigEntry<bool> htm;
+    internal static ConfigEntry<string> thm, acc;
     internal static ConfigEntry<KeyCode> ck;
 
     internal static void Bind(ConfigFile cf)
@@ -33,6 +35,9 @@ internal static class Settings
         ts = cf.Bind("Chat", "Timestamps", true, "Show local time next to names");
         hs = cf.Bind("Chat", "MessageHistory", true, "Up/down arrows recall sent messages");
         ck = cf.Bind("Lobby", "CopyCodeKey", KeyCode.F6, "Copies the lobby code");
+        thm = cf.Bind("Look", "Theme", "DEFAULT", "DEFAULT, DARK, MIDNIGHT or OLED");
+        acc = cf.Bind("Look", "Accent", "TEAL", "TEAL, RED, ORANGE, GOLD, GREEN, BLUE, PURPLE, PINK, WHITE or a hex color like #FF8800");
+        htm = cf.Bind("Look", "HtmlMenu", false, "Experimental: build the left menu from BepInEx/AmongPlus/menu.html");
         rec = cf.Bind("Demos", "Record", true, "Record matches");
         off = cf.Bind("Demos", "RecordOnOfficialServers", false, "Also record on Innersloth servers");
         rch = cf.Bind("Demos", "IncludeChat", false, "Save chat in demos");

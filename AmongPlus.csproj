@@ -3,7 +3,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>AmongPlus</AssemblyName>
     <RootNamespace>AmongPlus</RootNamespace>
-    <Version>0.1.6</Version>
+    <Version>1.0.0</Version>
     <LangVersion>latest</LangVersion>
     <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>

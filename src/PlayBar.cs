@@ -7,7 +7,7 @@ namespace AmongPlus;
 internal static class PlayBar
 {
     private static readonly float[] sps = { 0.25f, 0.5f, 1f, 2f, 4f, 8f };
-    private static readonly Color trk = new(0.07f, 0.08f, 0.09f), cta = new(0.17f, 0.93f, 0.80f);
+    private static readonly Color trk = new(0.07f, 0.08f, 0.09f);
 
     private static GameObject rt, bar, kn;
     private static SpriteRenderer fil;
@@ -28,7 +28,7 @@ internal static class PlayBar
         Menu.Clickable(rt, new Vector2(w, 1.05f), () => { });
 
         bar = Part("Track", new Vector2(0, 0.24f), new Vector2(bw, 0.14f), -0.1f, trk);
-        fil = Part("Fill", new Vector2(0, 0.24f), new Vector2(0.1f, 0.14f), -0.2f, cta).GetComponent<SpriteRenderer>();
+        fil = Part("Fill", new Vector2(0, 0.24f), new Vector2(0.1f, 0.14f), -0.2f, Theme.cta).GetComponent<SpriteRenderer>();
         foreach (var e in dm.evs)
         {
             if (e.ev is not (Ev.Kill or Ev.MeetingStart)) continue;
