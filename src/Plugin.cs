@@ -6,9 +6,9 @@ using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 using UnityEngine;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
-[BepInPlugin("crewqol.mod", "CrewQoL", "0.1.5")]
+[BepInPlugin("amongplus.mod", "AmongPlus", "0.1.6")]
 public class Plugin : BasePlugin
 {
     internal static ManualLogSource lg;
@@ -18,7 +18,7 @@ public class Plugin : BasePlugin
         lg = Log;
         Settings.Bind(Config);
         AddComponent<Ticker>();
-        new Harmony("crewqol.mod").PatchAll(typeof(Plugin).Assembly);
+        new Harmony("amongplus.mod").PatchAll(typeof(Plugin).Assembly);
     }
 }
 

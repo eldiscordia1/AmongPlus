@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
-    <AssemblyName>CrewQoL</AssemblyName>
-    <RootNamespace>CrewQoL</RootNamespace>
-    <Version>0.1.5</Version>
+    <AssemblyName>AmongPlus</AssemblyName>
+    <RootNamespace>AmongPlus</RootNamespace>
+    <Version>0.1.6</Version>
     <LangVersion>latest</LangVersion>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <GameDir>C:\XboxGames\Among Us\Content</GameDir>
   </PropertyGroup>

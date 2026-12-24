@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 internal static class Meeting
 {
@@ -53,7 +53,7 @@ internal static class Meeting
         var w = Mathf.Min(9.6f, cam.orthographicSize * cam.aspect * 2f - 0.6f);
         hw = w / 2f;
         cw = hw - 0.35f;
-        rt = Menu.Box("CrewQoL_Meeting", Vector3.zero, new Vector2(w, ph), Menu.drk, Menu.gry, 100f);
+        rt = Menu.Box("AmongPlus_Meeting", Vector3.zero, new Vector2(w, ph), Menu.drk, Menu.gry, 100f);
         rt.transform.SetParent(HudManager.Instance.transform, false);
         Menu.Clickable(rt, new Vector2(w, ph), () => { });
         ttl = Menu.Label("", rt.transform, new Vector2(-hw / 2f, 1.98f), new Vector2(cw, 0.34f));

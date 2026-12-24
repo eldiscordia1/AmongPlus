@@ -1,7 +1,7 @@
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 internal static class Bean
 {

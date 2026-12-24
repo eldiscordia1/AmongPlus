@@ -9,7 +9,7 @@ using UnityEngine.Events;
 using ClickEvent = UnityEngine.UI.Button.ButtonClickedEvent;
 using Object = UnityEngine.Object;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Start))]
 internal static class Menu
@@ -38,7 +38,7 @@ internal static class Menu
     private static void Keep()
     {
         var src = mm.settingsButton;
-        var hld = new GameObject("CrewQoL_Template");
+        var hld = new GameObject("AmongPlus_Template");
         hld.SetActive(false);
         Object.DontDestroyOnLoad(hld);
         var sw = src.Colliders.Length > 0 ? src.Colliders[0].bounds.size.x : 0f;
@@ -58,7 +58,7 @@ internal static class Menu
     private static void BuildIcon()
     {
         var sz = new Vector2(0.58f, 0.44f);
-        var go = Box("CrewQoL_Matches", At(0.3f, 0.942f, 3f), sz, Color.white, Color.white, 200f);
+        var go = Box("AmongPlus_Matches", At(0.3f, 0.942f, 3f), sz, Color.white, Color.white, 200f);
         var bg = go.GetComponent<SpriteRenderer>();
         bg.color = tl;
         var gl = new GameObject("Glyph") { layer = go.layer };
@@ -80,7 +80,7 @@ internal static class Menu
         var par = mm.settingsButton.transform.parent;
         var pb = Object.Instantiate(mm.settingsButton, par);
         pb.transform.localPosition = mm.settingsButton.transform.localPosition;
-        Setup(pb, "CREW QOL", () => { if (!pnl) Open(true); });
+        Setup(pb, "AMONG PLUS", () => { if (!pnl) Open(true); });
         foreach (var sr in pb.GetComponentsInChildren<SpriteRenderer>(true))
         {
             if (sr.name != "Icon" || !sr.sprite) continue;
@@ -129,7 +129,7 @@ internal static class Menu
     private static void Open(bool cfg)
     {
         var sz = new Vector2(7.2f, 4.6f);
-        pnl = Box("CrewQoL_Panel", At(0.5f, 0.5f, 2f), sz, drk, gry, 100f);
+        pnl = Box("AmongPlus_Panel", At(0.5f, 0.5f, 2f), sz, drk, gry, 100f);
         // An empty click handler stops clicks from reaching the menu behind the panel.
         Clickable(pnl, sz, () => { });
         Button("MATCHES", pnl.transform, new Vector2(-2.2f, 1.85f), 2f, () => Fill(false));
@@ -203,7 +203,7 @@ internal static class Menu
 
     private static void Setup(PassiveButton pb, string txt, Action clk)
     {
-        pb.name = "CrewQoL_" + txt;
+        pb.name = "AmongPlus_" + txt;
         foreach (var ap in pb.GetComponentsInChildren<AspectPosition>(true)) Object.DestroyImmediate(ap);
         foreach (var tt in pb.GetComponentsInChildren<TextTranslatorTMP>(true)) Object.DestroyImmediate(tt);
         pb.OnClick = new ClickEvent();

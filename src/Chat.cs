@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 [HarmonyPatch]
 internal static class Chat

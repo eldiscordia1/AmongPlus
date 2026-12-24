@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 internal static class PlayBar
 {
@@ -22,7 +22,7 @@ internal static class PlayBar
         var w = Mathf.Min(8.8f, cam.orthographicSize * cam.aspect * 2f - 0.6f);
         bw = w - 0.6f;
 
-        rt = Menu.Box("CrewQoL_PlayBar", Vector3.zero, new Vector2(w, 1.05f), Menu.drk, Menu.gry, 100f);
+        rt = Menu.Box("AmongPlus_PlayBar", Vector3.zero, new Vector2(w, 1.05f), Menu.drk, Menu.gry, 100f);
         rt.transform.SetParent(HudManager.Instance.transform, false);
         rt.transform.localPosition = new Vector3(0, -cam.orthographicSize + 0.65f, -50f);
         Menu.Clickable(rt, new Vector2(w, 1.05f), () => { });

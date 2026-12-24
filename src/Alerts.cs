@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 internal static class Alerts
 {
@@ -39,7 +39,7 @@ internal static class Alerts
             }
         }
 
-        rt = new GameObject("CrewQoL_Alerts");
+        rt = new GameObject("AmongPlus_Alerts");
         rt.transform.SetParent(HudManager.Instance.transform, false);
         rt.transform.localPosition = new Vector3(0, Camera.main.orthographicSize - 0.4f, -38f);
         for (var i = 0; i < 4; i++)

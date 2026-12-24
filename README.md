@@ -1,6 +1,6 @@
 # AmongPlus
 
-A client-side quality-of-life mod for Among Us, with an experimental match recorder. It is made to give no gameplay advantage. The plugin itself is currently named **CrewQoL**.
+A client-side quality-of-life mod for Among Us, with an experimental match recorder. It is made to give no gameplay advantage.
 
 ## Features
 
@@ -19,13 +19,13 @@ A client-side quality-of-life mod for Among Us, with an experimental match recor
 - Meetings with chat and votes, dead bodies, and kill and sabotage alerts
 - Click a red kill mark to jump to that kill
 
-Every feature can be turned on or off from the CREW QOL button in the main menu.
+Every feature can be turned on or off from the AMONG PLUS button in the main menu.
 
 ## Install
 
 1. Install [BepInEx 6 IL2CPP](https://builds.bepinex.dev/projects/bepinex_be) for your game. The mod is developed with the x64 build be.788.
 2. Start the game once, then close it.
-3. Put `CrewQoL.dll` in `BepInEx/plugins`.
+3. Put `AmongPlus.dll` in `BepInEx/plugins`.
 
 Only the Xbox / Microsoft Store version (2026.12.12) has been tested.
 

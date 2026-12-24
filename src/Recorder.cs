@@ -11,7 +11,7 @@ using InnerNet;
 using UnityEngine;
 using CompressionLevel = System.IO.Compression.CompressionLevel;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 internal enum Ev : byte { End, Frame, Kill, Vent, MeetingStart, MeetingEnd, Vote, Chat, Task, Sabotage, SabotageBy }
 

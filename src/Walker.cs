@@ -2,7 +2,7 @@ using System;
 using PowerTools;
 using UnityEngine;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 internal enum Pz { None, Idle, Run, Ghost }
 

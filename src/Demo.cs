@@ -3,7 +3,7 @@ using System.IO;
 using System.IO.Compression;
 using UnityEngine;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 internal sealed class Demo
 {

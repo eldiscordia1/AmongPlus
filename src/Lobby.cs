@@ -2,7 +2,7 @@ using HarmonyLib;
 using InnerNet;
 using UnityEngine;
 
-namespace CrewQoL;
+namespace AmongPlus;
 
 [HarmonyPatch]
 internal static class Lobby
