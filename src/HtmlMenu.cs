@@ -185,8 +185,8 @@ internal static class HtmlMenu
             "credits" => mm.creditsButton, "quit" => mm.quitButton, _ => null
         };
         if (pb) pb.OnClick.Invoke();
-        else if (act == "amongplus") Menu.Open(true);
-        else if (act == "matches") Menu.Open(false);
+        else if (act == "amongplus") Hub.Open("LOOK");
+        else if (act == "matches") Hub.Open("MATCHES");
         else if (act == "rejoin") Lobby.Rejoin();
         else Plugin.lg.LogWarning($"menu.html: unknown action '{act}'");
     }

@@ -5,13 +5,13 @@ namespace AmongPlus;
 
 internal static class Bean
 {
-    internal static PoolablePlayer Make(string nm)
+    internal static PoolablePlayer Make(string nm, PoolablePlayer src = null)
     {
-        var pp = Object.Instantiate(HudManager.Instance.IntroPrefab.PlayerPrefab);
+        var pp = Object.Instantiate(src ? src : HudManager.Instance.IntroPrefab.PlayerPrefab);
         pp.name = nm;
         pp.transform.position = Vector3.zero;
         pp.gameObject.SetActive(true);
-        pp.cosmetics.EnsureInitialized(PlayerControl.LocalPlayer.BodyType);
+        pp.cosmetics.EnsureInitialized(src ? PlayerBodyTypes.Normal : PlayerControl.LocalPlayer.BodyType);
         return pp;
     }
 
@@ -29,9 +29,9 @@ internal static class Bean
         if (ph > 0.01f && ht > 0.01f) pp.transform.localScale *= ht / ph;
     }
 
-    internal static PoolablePlayer Icon(Transform par, Vector2 pos, float ht)
+    internal static PoolablePlayer Icon(Transform par, Vector2 pos, float ht, PoolablePlayer src = null)
     {
-        var pp = Make("Icon");
+        var pp = Make("Icon", src);
         Resize(pp, ht);
         pp.ToggleName(false);
         pp.transform.SetParent(par, false);

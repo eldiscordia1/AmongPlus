@@ -103,6 +103,7 @@ internal static class Theme
 
     internal static void Forget()
     {
+        sos.Clear();
         cos.Clear();
         tos.Clear();
     }
@@ -118,6 +119,7 @@ internal static class Theme
         var sp = sr.sprite;
         if (!sp) return;
         if (sos.TryGetValue(sp.GetInstanceID(), out var og)) sp = og;
+        if (!sp) return;
         if (!tls.Contains(sp.name)) return;
         sr.sprite = dfl ? sp : Recolor(sp);
     }

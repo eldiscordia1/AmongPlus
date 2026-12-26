@@ -14,14 +14,19 @@ A client-side quality-of-life mod for Among Us, with an experimental match recor
 - Up/down arrows bring back messages you sent
 
 **Lobby**
-- F6 copies the lobby code
-- Rejoin your last lobby from the Matches panel
+- Copy the lobby code with a key
+- Rejoin your last online lobby
+- Quick Disconnect, with a second press to confirm
 
 **Cosmicubes**
 - Buy All button: unlocks everything you can afford in a Cosmicube you own, cheapest first
 - Always asks first, and only uses that cube's pods
 
+**Outfits**
+- Six slots that save your color, hat, skin, visor, pet and nameplate
+
 **Look**
+- Old main menus: 2018 and 2020, with the 2020 Online and Local screens
 - Themes: Default, Dark, Midnight and OLED
 - Accent colors: nine presets, or any hex color in the settings file
 - HTML menu (experimental): build the left side of the main menu from your own HTML file
@@ -34,9 +39,7 @@ A client-side quality-of-life mod for Among Us, with an experimental match recor
 
 <img src="docs/playback.png" alt="A recorded match playing back on The Skeld, with the timeline and controls" width="700">
 
-Every feature can be turned on or off from the AMONG PLUS button in the main menu.
-
-<img src="docs/settings.png" alt="The AmongPlus settings panel" width="700">
+Open the AmongPlus menu with F1, the AMONG PLUS button or the icon at the top of the main menu.
 
 ## Install
 
@@ -46,20 +49,30 @@ Every feature can be turned on or off from the AMONG PLUS button in the main men
 
 Only the Xbox / Microsoft Store version (2026.12.12) has been tested.
 
-## Demo controls
+## Keybinds
 
-| Key | Action |
+Change any key on the Keybinds page: click it, then press the new key. Backspace clears it and Esc cancels.
+
+| Action | Default key |
 | --- | --- |
-| Space | Pause or play |
-| Left / Right | Switch player |
-| WASD | Move the free camera |
-| Mouse wheel | Scroll meeting chat |
+| Open AmongPlus (main menu) | F1 |
+| Copy Lobby Code | F6 |
+| Rejoin Last Match (main menu) | F7 |
+| Quick Disconnect (press twice) | F8 |
+| Mute Game | F10 |
+| Open Chat | Not set |
+| Demo: Pause | Space |
+| Demo: Next / Prev Player | Right / Left |
+| Demo: Faster / Slower | Up / Down |
+| Demo: Hide UI | H |
+
+In a demo, WASD moves the free camera and the mouse wheel scrolls the meeting chat.
 
 <img src="docs/meeting.png" alt="A meeting during playback, showing every player" width="700">
 
 ## HTML menu (experimental)
 
-Turn on **HTML MENU** in the settings panel. The mod creates `BepInEx/AmongPlus/menu.html`, which you can edit in any text editor. Turn the option off and on again to reload the page.
+Turn on **HTML menu** on the Look page. The mod creates `BepInEx/AmongPlus/menu.html`, which you can edit in any text editor. Turn the option off and on again to reload the page.
 
 This is a small built-in renderer, not a web browser. There are no scripts and nothing is loaded from the internet. If the page has an error, the normal menu is shown and the reason is written to `BepInEx/LogOutput.log`.
 

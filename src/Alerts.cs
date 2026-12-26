@@ -89,6 +89,11 @@ internal static class Alerts
         rws.Clear();
     }
 
+    internal static void Show(bool on)
+    {
+        if (rt) rt.SetActive(on);
+    }
+
     internal static void Refresh(float t)
     {
         if (!rt) return;

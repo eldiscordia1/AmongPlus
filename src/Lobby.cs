@@ -19,7 +19,7 @@ internal static class Lobby
     private static void CopyKey()
     {
         var cl = AmongUsClient.Instance;
-        if (cl.NetworkMode != NetworkModes.OnlineGame || !Input.GetKeyDown(Settings.ck.Value)) return;
+        if (cl.NetworkMode != NetworkModes.OnlineGame || !Keys.Hit(Keys.cpy)) return;
         GUIUtility.systemCopyBuffer = GameCode.IntToGameName(cl.GameId);
         HudManager.Instance.Notifier.AddDisconnectMessage("Lobby code copied");
     }

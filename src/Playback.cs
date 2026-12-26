@@ -12,12 +12,12 @@ internal static class Playback
     private static readonly Dictionary<byte, bool> lft = new();
     private static Demo dm;
     private static float dl;
-    private static bool act;
+    internal static bool act;
 
     internal static float t;
     internal static int fl;
     internal static float spd;
-    internal static bool psd;
+    internal static bool psd, hdn;
 
     internal static void Start(string pth)
     {
@@ -51,10 +51,21 @@ internal static class Playback
         pps.Clear();
         wks.Clear();
         lft.Clear();
-        if (!HudManager.InstanceExists) return;
+        if (!HudManager.InstanceExists) { hdn = false; return; }
+        Hide(false);
         HudManager.Instance.PlayerCam.enabled = true;
         var lp = PlayerControl.LocalPlayer;
         if (lp) { lp.Visible = true; lp.moveable = true; }
+    }
+
+    // The whole interface is drawn by its own camera, so turning that off leaves only the match.
+    private static void Hide(bool on)
+    {
+        hdn = on;
+        var uc = HudManager.Instance.UICamera;
+        if (uc) uc.enabled = !on;
+        PlayBar.Show(!on);
+        Alerts.Show(!on);
     }
 
     internal static void Exit()
@@ -99,9 +110,12 @@ internal static class Playback
         hud.ShadowQuad.gameObject.SetActive(false);
         foreach (var pc in PlayerControl.AllPlayerControls.ToArray()) { pc.Visible = false; pc.moveable = false; }
 
-        if (Input.GetKeyDown(KeyCode.Space)) psd = !psd;
-        if (Input.GetKeyDown(KeyCode.RightArrow)) Follow(1);
-        if (Input.GetKeyDown(KeyCode.LeftArrow)) Follow(-1);
+        if (Keys.Hit(Keys.pau)) psd = !psd;
+        if (Keys.Hit(Keys.nxt)) Follow(1);
+        if (Keys.Hit(Keys.prv)) Follow(-1);
+        if (Keys.Hit(Keys.fst)) PlayBar.Step(1);
+        if (Keys.Hit(Keys.slw)) PlayBar.Step(-1);
+        if (Keys.Hit(Keys.hid)) Hide(!hdn);
         if (!psd) t = Mathf.Min(t + Time.unscaledDeltaTime * spd, dm.len);
         Pose();
         Bodies.Refresh(t);

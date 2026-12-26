@@ -59,7 +59,7 @@ internal static class PlayBar
 
     internal static void Refresh(Demo dm)
     {
-        if (!rt) return;
+        if (!rt || !rt.activeSelf) return;
         Seek(dm);
         var k = Playback.t / dm.len;
         var fw = Mathf.Max(k * bw, 0.02f);
@@ -98,6 +98,18 @@ internal static class PlayBar
         return res;
     }
 
+    internal static void Step(int dir)
+    {
+        var i = System.Array.IndexOf(sps, Playback.spd) + dir;
+        Playback.spd = sps[Mathf.Clamp(i, 0, sps.Length - 1)];
+    }
+
+    internal static void Show(bool on)
+    {
+        drg = false;
+        if (rt) rt.SetActive(on);
+    }
+
     private static void NextSpeed()
     {
         var i = System.Array.IndexOf(sps, Playback.spd);
@@ -109,7 +121,7 @@ internal static class PlayBar
         if (tb.text != txt) tb.text = txt;
     }
 
-    private static string Clock(float tm) => $"{(int)tm / 60}:{(int)tm % 60:00}";
+    internal static string Clock(float tm) => $"{(int)tm / 60}:{(int)tm % 60:00}";
 
     private static GameObject Part(string nm, Vector2 pos, Vector2 sz, float z, Color col)
     {

@@ -1,7 +1,4 @@
 using System;
-using System.IO;
-using System.Linq;
-using BepInEx.Configuration;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -16,11 +13,10 @@ internal static class Menu
 {
     internal static Color drk, gry, tl, hv, mnt;
 
-    private static MainMenuManager mm;
-    private static GameObject pnl, rws, ico;
-    private static string err;
+    internal static MainMenuManager mm;
+    internal static bool vis => mm && mm.mainMenuUI && mm.mainMenuUI.activeInHierarchy;
+    private static GameObject ico;
     private static PassiveButton tpl;
-    private static Vector3 tsc;
 
     private static void Postfix(MainMenuManager __instance)
     {
@@ -42,15 +38,13 @@ internal static class Menu
         var hld = new GameObject("AmongPlus_Template");
         hld.SetActive(false);
         Object.DontDestroyOnLoad(hld);
-        var sw = src.Colliders.Length > 0 ? src.Colliders[0].bounds.size.x : 0f;
-        tsc = src.transform.lossyScale / (sw > 0.1f ? sw : 3f);
         tpl = Object.Instantiate(src, hld.transform);
         foreach (var ap in tpl.GetComponentsInChildren<AspectPosition>(true)) Object.DestroyImmediate(ap);
         foreach (var tt in tpl.GetComponentsInChildren<TextTranslatorTMP>(true)) Object.DestroyImmediate(tt);
         foreach (var tr in tpl.GetComponentsInChildren<Transform>(true)) if (tr.name == "Icon") tr.gameObject.SetActive(false);
     }
 
-    private static Vector3 At(float x, float y, float dp)
+    internal static Vector3 At(float x, float y, float dp)
     {
         var cam = Camera.main;
         return cam.ViewportToWorldPoint(new Vector3(x, y, cam.nearClipPlane + dp));
@@ -61,6 +55,8 @@ internal static class Menu
         try { Theme.Paint(); }
         catch (Exception ex) { Plugin.lg.LogError(ex); }
         HtmlMenu.Refresh(mm);
+        try { Classic.Build(mm); }
+        catch (Exception ex) { Plugin.lg.LogError(ex); Classic.Clear(); }
     }
 
     // The icon and HTML page aren't part of the game's menu object, so they have to be hidden along with it.
@@ -69,22 +65,24 @@ internal static class Menu
         if (!mm || !mm.mainMenuUI) return;
         var on = mm.mainMenuUI.activeInHierarchy;
         if (ico && ico.activeSelf != on) ico.SetActive(on);
+        if (!on && Hub.open) Hub.Close();
         HtmlMenu.Show(on);
+        Classic.Tick(on);
     }
 
-    private static void Retheme()
+    internal static void Retheme()
     {
         Theme.Load();
         if (ico) Object.Destroy(ico);
         BuildIcon();
         Dress();
-        Open(true);
+        Hub.Open("LOOK");
     }
 
     private static void BuildIcon()
     {
         var sz = new Vector2(0.58f, 0.44f);
-        var go = Box("AmongPlus_Matches", At(0.3f, 0.942f, 3f), sz, Color.white, Color.white, 200f);
+        var go = Box("AmongPlus_Matches", At(Classic.on ? 0.88f : 0.3f, 0.942f, 3f), sz, Color.white, Color.white, 200f);
         ico = go;
         var bg = go.GetComponent<SpriteRenderer>();
         bg.color = tl;
@@ -96,7 +94,7 @@ internal static class Menu
         gs.color = mnt;
         gl.transform.localScale = Vector3.one * (0.34f / gs.sprite.bounds.size.y);
 
-        var pb = Clickable(go, sz, () => { if (pnl) Close(); else Open(false); });
+        var pb = Clickable(go, sz, Hub.Toggle);
         pb.OnMouseOver.AddListener((Action)(() => { bg.color = hv; gs.color = Color.white; }));
         pb.OnMouseOut.AddListener((Action)(() => { bg.color = tl; gs.color = mnt; }));
     }
@@ -107,7 +105,7 @@ internal static class Menu
         var par = mm.settingsButton.transform.parent;
         var pb = Object.Instantiate(mm.settingsButton, par);
         pb.transform.localPosition = mm.settingsButton.transform.localPosition;
-        Setup(pb, "AMONG PLUS", () => { if (!pnl) Open(true); });
+        Setup(pb, "AMONG PLUS", () => { if (!Hub.open) Hub.Toggle(); });
         foreach (var sr in pb.GetComponentsInChildren<SpriteRenderer>(true))
         {
             if (sr.name != "Icon" || !sr.sprite) continue;
@@ -151,85 +149,6 @@ internal static class Menu
             var bc = cd.TryCast<BoxCollider2D>();
             if (bc) bc.size = new Vector2(bc.size.x, bc.size.y * k);
         }
-    }
-
-    internal static void Open(bool cfg)
-    {
-        Close();
-        var sz = new Vector2(7.2f, 4.6f);
-        pnl = Box("AmongPlus_Panel", At(0.5f, 0.5f, 2f), sz, drk, gry, 100f);
-        // An empty click handler stops clicks from reaching the menu behind the panel.
-        Clickable(pnl, sz, () => { });
-        Button("MATCHES", pnl.transform, new Vector2(-2.2f, 1.85f), 2f, () => Fill(false));
-        Button("SETTINGS", pnl.transform, new Vector2(0f, 1.85f), 2f, () => Fill(true));
-        Button("CLOSE", pnl.transform, new Vector2(2.2f, 1.85f), 2f, Close);
-        Fill(cfg);
-    }
-
-    private static void Close()
-    {
-        if (pnl) Object.Destroy(pnl);
-        pnl = null;
-    }
-
-    private static void Fill(bool cfg)
-    {
-        if (rws) Object.Destroy(rws);
-        rws = new GameObject("Rows");
-        rws.transform.SetParent(pnl.transform, false);
-        var n = 0;
-        void Row(string txt, Action clk)
-        {
-            Button(txt, rws.transform, new Vector2(n % 2 == 0 ? -1.65f : 1.65f, 1.15f - n / 2 * 0.55f), 3f, clk);
-            n++;
-        }
-
-        if (cfg)
-        {
-            void Toggle(string nm, ConfigEntry<bool> ce) =>
-                Row($"{nm}: {(ce.Value ? "ON" : "OFF")}", () => { ce.Value = !ce.Value; Fill(true); });
-            Toggle("DARK CHAT", Settings.dc);
-            Toggle("TIMESTAMPS", Settings.ts);
-            Toggle("CHAT HISTORY", Settings.hs);
-            Toggle("RECORD DEMOS", Settings.rec);
-            Toggle("RECORD ONLINE", Settings.off);
-            Toggle("CHAT IN DEMOS", Settings.rch);
-            Toggle("NAMES IN DEMOS", Settings.rnm);
-            Row($"THEME: {Theme.tnm}", () => { Theme.NextTheme(); Retheme(); });
-            Row($"ACCENT: {Theme.anm}", () => { Theme.NextAccent(); Retheme(); });
-            Row($"HTML MENU: {(Settings.htm.Value ? "ON" : "OFF")}", () => { Settings.htm.Value = !Settings.htm.Value; HtmlMenu.Refresh(mm); Fill(true); });
-            return;
-        }
-
-        if (err != null) { Row(err, () => { }); err = null; }
-        if (Lobby.gid != 0) Row("REJOIN LAST LOBBY", () => { Close(); Lobby.Rejoin(); });
-        var fls = Directory.Exists(Recorder.dir)
-            ? new DirectoryInfo(Recorder.dir).GetFiles("*.audemo").OrderByDescending(fi => fi.Name).Take(10).ToArray()
-            : Array.Empty<FileInfo>();
-        foreach (var fi in fls) Row(Path.GetFileNameWithoutExtension(fi.Name).Replace('_', ' '), () => Play(fi.FullName));
-        if (n == 0) Row("NO MATCHES YET", () => { });
-    }
-
-    private static void Play(string pth)
-    {
-        try { Playback.Start(pth); Close(); }
-        catch (Exception ex)
-        {
-            Plugin.lg.LogError(ex);
-            err = "COULD NOT OPEN DEMO";
-            Fill(false);
-        }
-    }
-
-    private static void Button(string txt, Transform par, Vector2 pos, float w, Action clk)
-    {
-        var pb = Object.Instantiate(tpl, par);
-        var ls = tsc * w;
-        // The label sits in front of its button; without a flat z it lands behind the camera's near plane.
-        ls.z = 0.1f;
-        pb.transform.localScale = ls;
-        pb.transform.localPosition = new Vector3(pos.x, pos.y, -0.5f);
-        Setup(pb, txt, clk);
     }
 
     private static void Setup(PassiveButton pb, string txt, Action clk)
@@ -335,7 +254,7 @@ internal static class Menu
         return new Color(1, 1, 1, Mathf.Clamp01(0.5f - Mathf.Min(frm, Mathf.Min(bas, tri))));
     });
 
-    private static Sprite Draw(int s, int bd, float ppu, Func<int, int, Color> px)
+    internal static Sprite Draw(int s, int bd, float ppu, Func<int, int, Color> px)
     {
         var tex = new Texture2D(s, s, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
         for (var y = 0; y < s; y++) for (var x = 0; x < s; x++) tex.SetPixel(x, y, px(x, y));
